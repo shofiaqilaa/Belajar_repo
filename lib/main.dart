@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    const greeting = 'Hello from ???';
+    const greeting = 'Hello from kila';
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
@@ -117,10 +117,12 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
-    );
+       onPressed: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Hello from Team Milky!')),
+          tooltip: 'Increment',
+          child: const Icon(Icons.add),
+        ),
+      );
+    }, 
   }
-}
